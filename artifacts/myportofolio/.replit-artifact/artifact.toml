@@ -1,8 +1,8 @@
 kind = "web"
 previewPath = "/"
-title = "My Portfolio"
+title = "MyPortofolio"
 version = "1.0.0"
-id = "artifacts/myportofolio"
+id = "artifacts/portfolio"
 router = "path"
 
 [[integratedSkills]]
@@ -12,7 +12,7 @@ version = "1.0.0"
 [[services]]
 name = "web"
 paths = [ "/" ]
-localPort = 23236
+localPort = 21114
 
 [services.development]
 run = "pnpm --filter @workspace/myportofolio run dev"
@@ -27,5 +27,5 @@ from = "/*"
 to = "/index.html"
 
 [services.env]
-PORT = "23236"
+PORT = "21114"
 BASE_PATH = "/"
