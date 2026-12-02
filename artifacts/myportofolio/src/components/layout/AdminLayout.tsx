@@ -12,7 +12,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const { toast } = useToast();
   
   const { data: user, isLoading, isError } = useGetMe({ 
-    query: { 
+    query: {
+      queryKey: ["getMe"],
       retry: false,
     } 
   });

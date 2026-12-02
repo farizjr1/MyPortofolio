@@ -109,7 +109,7 @@ const ProfileSchema = new Schema<IProfile>(
 );
 
 ProfileSchema.set("toJSON", {
-  transform: (_doc, ret) => {
+  transform: (_doc, ret: Record<string, any>) => {
     ret["id"] = ret["_id"].toString();
     delete ret["_id"];
     delete ret["__v"];
