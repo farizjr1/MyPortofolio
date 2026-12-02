@@ -20,7 +20,7 @@ export function getTransporter(): Transporter | null {
 
 export const smtpFrom    = () => "Flutce <admin@flutce.app>";
 export const contactTo   = () => "farizjrpend@gmail.com";
-export const frontendUrl = () => process.env.FRONTEND_URL ?? process.env.CORS_ORIGIN ?? "http://localhost:5173";
+export const frontendUrl = () => process.env.CORS_ORIGIN ?? "http://localhost:5173";
 
 // ─── Email Templates ──────────────────────────────────────────────────────────
 
