@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for myportofolio-evoilg on 2026-12-02T17:34:06Z
+# fly.toml app configuration file generated for myportofolio on 2026-12-02T18:42:36Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
 
-app = 'myportofolio-evoilg'
+app = 'myportofolio'
 primary_region = 'sin'
 
 [build]
