@@ -13,7 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   
   const { data: user, isLoading, isError } = useGetMe({ 
     query: {
-      queryKey: getGetMeQueryKey(),
+      queryKey: ["getMe"],
       retry: false,
     } 
   });
