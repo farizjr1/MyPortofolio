@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useListPortfolio } from "@workspace/api-client-react";
+import SEO from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -233,20 +234,31 @@ export default function Portfolio() {
 
   const categories = [
     "All",
-    ...Array.from(new Set((projects || []).map((p) => p.category))),
+    ...Array.from(new Set((Array.isArray(projects) ? projects : []).map((p) => p.category))),
   ];
 
-  const filteredProjects =
-    projects
-      ?.filter((p) => filter === "All" || p.category === filter)
-      .sort((a, b) => {
-        if (a.featured && !b.featured) return -1;
-        if (!a.featured && b.featured) return 1;
-        return (a.order || 0) - (b.order || 0);
-      }) || [];
+  const filteredProjects = (Array.isArray(projects) ? projects : [])
+    .filter((p) => filter === "All" || p.category === filter)
+    .sort((a, b) => {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+      return (a.order || 0) - (b.order || 0);
+    });
 
   return (
     <div className="container max-w-6xl mx-auto py-12 md:py-20 px-4">
+      <SEO
+        title="Portfolio"
+        description="Kumpulan proyek Fariz Jelang Ramadhan — web apps, data analysis tools, accounting systems, dan AI chatbots."
+        url="/portfolio"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Portfolio — Fariz Jelang Ramadhan",
+          url: "https://farizjr.vercel.app/portfolio",
+          description: "Proyek web, data analysis, dan tools yang dibangun oleh Fariz Jelang Ramadhan.",
+        }}
+      />
       {/* Header */}
       <div className="mb-12">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">

@@ -1,116 +1,57 @@
-# Portfolio CMS & ATS CV Generator
+# Fariz Portfolio CMS
 
-## Overview
+Personal portfolio website with CMS, blog, analytics, and CV generator for Fariz Jelang Ramadhan.
 
-Full-stack professional portfolio application with Accounting CMS and ATS CV Generator.
+## Run & Operate
+
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks + Zod schemas from OpenAPI spec
+- `pnpm run typecheck` — full typecheck across all packages
+- Frontend dev: `pnpm --filter @workspace/myportofolio run dev`
+- API dev: `pnpm --filter @workspace/api-server run dev`
+
+**Required env vars (production):** `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`
+**Optional:** `SMTP_EMAIL`, `SMTP_APP_PASSWORD` (Gmail SMTP for emails), `CORS_ORIGIN`
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
+- **Frontend:** React + Vite, Tailwind v4, shadcn/ui, wouter, framer-motion, recharts
+- **Backend:** Express 5, MongoDB (mongoose), JWT auth, nodemailer
+- **Codegen:** Orval (OpenAPI → React Query hooks + Zod schemas)
+- **Runtime:** Node.js 24, pnpm workspaces, esbuild
 
-### Frontend (artifacts/myportofolio)
-- React 19 + Vite + TypeScript
-- Tailwind CSS + Shadcn/UI + Framer Motion
-- TanStack Query (React Query)
-- Wouter (routing)
-- @react-pdf/renderer (ATS CV PDF generation)
+## Where Things Live
 
-### Backend (artifacts/api-server)
-- Node.js + Express 5 + TypeScript
-- MongoDB + Mongoose (with in-memory fallback for dev)
-- JWT authentication + Bcrypt password hashing
-- Helmet + CORS security
-- Role-Based Access Control (RBAC)
-- Pino logging
+- `lib/api-spec/openapi.yaml` — source of truth for all API contracts (25+ operations)
+- `lib/api-client-react/src/generated/` — generated React Query hooks
+- `lib/api-zod/src/generated/` — generated Zod validators
+- `artifacts/myportofolio/src/` — React frontend (pages, components, hooks)
+- `artifacts/api-server/src/` — Express backend (models, routes, middlewares)
 
-### API Contract
-- OpenAPI spec at `lib/api-spec/openapi.yaml`
-- Generated React Query hooks in `lib/api-client-react/`
-- Generated Zod validation schemas in `lib/api-zod/`
+## Architecture Decisions
 
-## Key Commands
+- **In-memory MongoDB in dev:** `mongodb-memory-server` auto-starts if `MONGODB_URI` is unset; seeded with profile + portfolio templates.
+- **First-user-admin pattern:** First registered user becomes `admin`; subsequent registrations default to `viewer`.
+- **JWT ephemeral secret in dev:** Random secret generated at startup if `JWT_SECRET` unset; throws in production.
+- **No CORS wildcard:** `CORS_ORIGIN` env controls allowed origins; credentials disabled when unset.
+- **Codegen post-fix:** `lib/api-spec/package.json` codegen script overwrites `api-zod/src/index.ts` after orval runs (orval regenerates stale exports).
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+## Product
 
-## API Endpoints
+- **Public:** Home (typewriter hero), About (timeline + skill bars), Portfolio, Blog (markdown posts), CV download, Contact form
+- **Auth:** Login di `/login`, register, forgot/reset password (email), verify email
+- **Admin panel** (`/admin/*`): Dashboard with analytics mini-chart, Blog CRUD (markdown editor + preview), Portfolio CRUD, Content CMS, Profile editor, CV generator, Analytics page
+- **Analytics:** Page view tracking (sessionId-based), 30-day chart, top pages bar chart, top referrers, 90-day TTL auto-cleanup
+- **Email:** Verification + password reset via Gmail SMTP (from: admin@flutce.app, to: farizjrpend@gmail.com)
 
-### Auth
-- `POST /api/auth/register` — Register admin user
-- `POST /api/auth/login` — Login
-- `POST /api/auth/verify-email` — Verify email token
-- `POST /api/auth/forgot-password` — Request password reset
-- `POST /api/auth/reset-password` — Reset password with token
-- `GET /api/auth/me` — Get current user (protected)
-- `POST /api/auth/logout` — Logout (protected)
+## User Preferences
 
-### Profile
-- `GET /api/profile` — Get public profile/about data
-- `PUT /api/profile` — Update profile (admin only)
+- SMTP from hardcoded as `admin@flutce.app`, contact-to as `farizjrpend@gmail.com` (personal use, not team)
+- Dark/gold theme (`#FDE68A` primary), Poppins font
+- Indonesian language preferred for UI text
 
-### Portfolio
-- `GET /api/portfolio` — List all projects (public)
-- `POST /api/portfolio` — Create project (admin only)
-- `GET /api/portfolio/:id` — Get project (public)
-- `PUT /api/portfolio/:id` — Update project (admin only)
-- `DELETE /api/portfolio/:id` — Delete project (admin only)
-- `GET /api/portfolio/stats` — Portfolio statistics (public)
+## Gotchas
 
-### Content CMS
-- `GET /api/content` — List content items
-- `POST /api/content` — Create content (admin only)
-- `PUT /api/content/:id` — Update content (admin only)
-- `DELETE /api/content/:id` — Delete content (admin only)
-
-### CV Data
-- `GET /api/cv` — List CVs (auth required)
-- `POST /api/cv` — Create CV (auth required)
-- `GET /api/cv/:id` — Get CV (auth required)
-- `PUT /api/cv/:id` — Update CV (auth required)
-- `DELETE /api/cv/:id` — Delete CV (auth required)
-
-## MongoDB
-
-- **Development**: In-memory MongoDB starts automatically when `MONGODB_URI` is not set
-- **Production**: Set `MONGODB_URI` environment variable to a MongoDB Atlas connection string
-
-## Auth System
-
-- JWT tokens (7-day expiry), stored in localStorage on client
-- Bcrypt password hashing (salt rounds: 12)
-- Email verification token (24h expiry)
-- Password reset token (1h expiry)
-- RBAC: `admin` role for CMS, `viewer` role for read-only
-
-## Key Files
-
-- `artifacts/api-server/src/app.ts` — Express app setup
-- `artifacts/api-server/src/middlewares/auth.ts` — JWT middleware + RBAC
-- `artifacts/api-server/src/models/` — Mongoose schemas
-- `artifacts/api-server/src/routes/` — Route handlers
-- `artifacts/myportofolio/src/` — React frontend
-- `lib/api-spec/openapi.yaml` — API contract (source of truth)
-- `lib/api-client-react/src/generated/api.ts` — Generated React Query hooks
-- `.env.example` — Environment variable template
-- `GIT_WORKFLOW.md` — Git Flow branching guide
-- `ENV_MANAGEMENT.md` — Environment & secrets management guide
-- `.github/workflows/deploy.yml` — CI/CD GitHub Actions config
-
-## Security
-
-- Helmet middleware for HTTP security headers
-- CORS configured per environment
-- JWT secret via environment variable
-- Password hashing with Bcrypt (12 rounds)
-- Rate limiting recommended before production deployment
-
-## Deployment Architecture
-
-- **Frontend**: Vercel (via GitHub Actions `.github/workflows/deploy.yml`)
-- **Backend API**: Render or Railway (set env vars in platform dashboard)
-- **Database**: MongoDB Atlas (free M0 tier for starters)
+- After codegen, `lib/api-zod/src/index.ts` is overwritten by the script — do NOT manually edit it
+- `.migration-backup/` workflows failing is expected — those are backup copies only
+- `Blog/{slug}` GET increments view counter; use `GET /blog/admin` for admin list (no view increment)
+- Analytics track endpoint is public (no auth); summary requires admin JWT
