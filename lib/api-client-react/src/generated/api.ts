@@ -402,7 +402,7 @@ export const forgotPassword = async (
 };
 
 export const getForgotPasswordMutationOptions = <
-  TError = ErrorType<unknown>,
+  TError = ErrorType<ErrorResponse>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
@@ -443,13 +443,13 @@ export type ForgotPasswordMutationResult = NonNullable<
   Awaited<ReturnType<typeof forgotPassword>>
 >;
 export type ForgotPasswordMutationBody = BodyType<ForgotPasswordBody>;
-export type ForgotPasswordMutationError = ErrorType<unknown>;
+export type ForgotPasswordMutationError = ErrorType<ErrorResponse>;
 
 /**
  * @summary Request password reset link
  */
 export const useForgotPassword = <
-  TError = ErrorType<unknown>,
+  TError = ErrorType<ErrorResponse>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { useCreateCv, useGetCv, useGetProfile } from "@workspace/api-client-react";
+import { useCreateCv, useGetCv, useGetProfile, getGetCvQueryKey, getGetProfileQueryKey } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -118,8 +118,8 @@ export default function CvGenerator() {
   const searchParams = new URLSearchParams(window.location.search);
   const cvId = searchParams.get("id");
 
-  const { data: existingCv, isLoading: loadingCv } = useGetCv(cvId as string, { query: { enabled: !!cvId } });
-  const { data: profile } = useGetProfile({ query: { enabled: !cvId } });
+  const { data: existingCv, isLoading: loadingCv } = useGetCv(cvId as string, { query: { queryKey: getGetCvQueryKey(cvId as string), enabled: !!cvId } });
+  const { data: profile } = useGetProfile({ query: { queryKey: getGetProfileQueryKey(), enabled: !cvId } });
 
   const [formData, setFormData] = useState<any>({
     label: "My CV Version",
@@ -245,7 +245,7 @@ export default function CvGenerator() {
             <TabsContent value="experience" className="space-y-6 m-0">
               {formData.experience.map((exp: any, i: number) => (
                 <Card key={exp.id} className="p-4 relative">
-                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, experience: formData.experience.filter((_, idx: number) => idx !== i) })}>
+                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, experience: formData.experience.filter((_: any, idx: number) => idx !== i) })}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                   <div className="grid grid-cols-2 gap-4 mb-4 pr-8">
@@ -272,7 +272,7 @@ export default function CvGenerator() {
             <TabsContent value="education" className="space-y-6 m-0">
               {formData.education.map((edu: any, i: number) => (
                 <Card key={edu.id} className="p-4 relative">
-                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, education: formData.education.filter((_, idx: number) => idx !== i) })}>
+                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, education: formData.education.filter((_: any, idx: number) => idx !== i) })}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                   <div className="grid grid-cols-2 gap-4 pr-8">
@@ -292,7 +292,7 @@ export default function CvGenerator() {
             <TabsContent value="skills" className="space-y-6 m-0">
               {formData.skillGroups.map((group: any, i: number) => (
                 <Card key={group.id} className="p-4 relative">
-                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, skillGroups: formData.skillGroups.filter((_, idx: number) => idx !== i) })}>
+                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, skillGroups: formData.skillGroups.filter((_: any, idx: number) => idx !== i) })}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
                   <div className="space-y-4 pr-8">
