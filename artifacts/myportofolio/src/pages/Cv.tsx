@@ -3,8 +3,6 @@ import { useGetProfile } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { Download, Printer, ArrowLeft, Loader2 } from "lucide-react";
 import { Link } from "wouter";
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
 import { useToast } from "@/hooks/use-toast";
 
 // ─── Data Builder ─────────────────────────────────────────────────────────────
@@ -241,6 +239,13 @@ export default function CvPage() {
         scalerRef.current.style.transformOrigin = "top left";
       }
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      // Loaded on demand so jspdf/html2canvas stay out of the page chunk
+      // until the visitor actually clicks download.
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
 
       const canvas = await html2canvas(el, {
         scale: 2,
