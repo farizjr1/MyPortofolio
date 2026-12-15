@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for myportofolio-evoilg on 2026-12-02T17:34:06Z
+# fly.toml app configuration file generated for myportofolio-evoilg on 2026-12-02T18:21:42Z
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
@@ -15,7 +15,7 @@ primary_region = 'sin'
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = true
   auto_start_machines = true
   min_machines_running = 0
 
