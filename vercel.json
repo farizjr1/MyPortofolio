@@ -1,14 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "pnpm install",
+  "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @workspace/myportofolio run build",
   "outputDirectory": "artifacts/myportofolio/dist/public",
   "framework": null,
-  "env": {
-    "PORT": "3000",
-    "BASE_PATH": "/",
-    "NODE_ENV": "production"
-  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "https://placeholder-replace-with-railway-url.railway.app/api/$1" },
     { "source": "/((?!api).*)", "destination": "/index.html" }
