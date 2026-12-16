@@ -43,13 +43,20 @@ export default function BlogPost() {
       ) : (
         <article>
           <div className="mb-4 flex items-center gap-2">
-            <Badge variant="secondary" className="capitalize">{post.section}</Badge>
+            <Badge variant="secondary" className="capitalize">{post.section === "custom" && post.sectionLabel ? post.sectionLabel : post.section}</Badge>
             {post.createdAt && (
               <span className="flex items-center gap-1 text-xs text-muted-foreground/70">
                 <Calendar className="h-3.5 w-3.5" /> {formatDate(post.createdAt)}
               </span>
             )}
           </div>
+          {post.tags && post.tags.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => (
+                <span key={tag} className="rounded-full border border-border/60 bg-secondary/40 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{tag}</span>
+              ))}
+            </div>
+          )}
           <h1 className="mb-8 text-3xl md:text-4xl font-bold tracking-tight leading-tight">
             {post.title}
           </h1>

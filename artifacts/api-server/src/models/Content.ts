@@ -13,6 +13,10 @@ export interface IContent extends Document {
   title: string;
   body: string;
   section: ContentSection;
+  /** Free-text label shown instead of "custom" when section === "custom". */
+  sectionLabel?: string;
+  /** Free-text chips/tags shown with the content. */
+  tags?: string[];
   published: boolean;
   order: number;
   metadata?: Record<string, unknown>;
@@ -29,6 +33,8 @@ const ContentSchema = new Schema<IContent>(
       required: true,
       enum: ["home", "about", "contact", "services", "testimonials", "custom"],
     },
+    sectionLabel: { type: String },
+    tags: [{ type: String }],
     published: { type: Boolean, default: false },
     order: { type: Number, default: 0 },
     metadata: { type: Schema.Types.Mixed },

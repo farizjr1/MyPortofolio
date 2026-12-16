@@ -12,8 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileText, Plus, Pencil, Trash2, LayoutTemplate } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import ChipsInput from "@/components/admin/ChipsInput";
 
-function ContentForm({ onSubmit, isPending, buttonText, title, setTitle, body, setBody, section, setSection, published, setPublished }: any) {
+function ContentForm({ onSubmit, isPending, buttonText, title, setTitle, body, setBody, section, setSection, sectionLabel, setSectionLabel, tags, setTags, published, setPublished }: any) {
   return (
   <form onSubmit={onSubmit} className="space-y-4">
     <div className="space-y-2">
@@ -35,6 +36,21 @@ function ContentForm({ onSubmit, isPending, buttonText, title, setTitle, body, s
           <SelectItem value="custom">Custom</SelectItem>
         </SelectContent>
       </Select>
+    </div>
+    {section === "custom" && (
+      <div className="space-y-2">
+        <Label>Nama Section Custom</Label>
+        <Input
+          value={sectionLabel}
+          onChange={e => setSectionLabel(e.target.value)}
+          placeholder="Mis. Pengumuman, Portofolio, Catatan"
+        />
+        <p className="text-xs text-muted-foreground">Tulisan bebas ini yang tampil menggantikan label "Custom" di website.</p>
+      </div>
+    )}
+    <div className="space-y-2">
+      <Label>Tags / Label</Label>
+      <ChipsInput value={tags} onChange={setTags} placeholder="Ketik tag lalu Enter, mis. React" />
     </div>
     <div className="space-y-2">
       <Label>Body</Label>
@@ -63,12 +79,16 @@ export default function ContentManager() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [section, setSection] = useState<"home" | "about" | "contact" | "services" | "testimonials" | "custom">("home");
+  const [sectionLabel, setSectionLabel] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
   const [published, setPublished] = useState(false);
 
   const resetForm = () => {
     setTitle("");
     setBody("");
     setSection("home");
+    setSectionLabel("");
+    setTags([]);
     setPublished(false);
   };
 
@@ -77,6 +97,8 @@ export default function ContentManager() {
     setTitle(content.title);
     setBody(content.body);
     setSection(content.section);
+    setSectionLabel(content.sectionLabel || "");
+    setTags(content.tags || []);
     setPublished(content.published);
   };
 
@@ -117,6 +139,8 @@ export default function ContentManager() {
         title,
         body,
         section,
+        sectionLabel: section === "custom" ? sectionLabel.trim() || undefined : undefined,
+        tags,
         published,
       }
     });
@@ -131,6 +155,8 @@ export default function ContentManager() {
         title,
         body,
         section,
+        sectionLabel: section === "custom" ? sectionLabel.trim() || undefined : undefined,
+        tags,
         published,
       }
     });
@@ -157,7 +183,7 @@ export default function ContentManager() {
             <DialogHeader>
               <DialogTitle>Add New Content Block</DialogTitle>
             </DialogHeader>
-            <ContentForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Content" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} published={published} setPublished={setPublished} />
+            <ContentForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Content" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} sectionLabel={sectionLabel} setSectionLabel={setSectionLabel} tags={tags} setTags={setTags} published={published} setPublished={setPublished} />
           </DialogContent>
         </Dialog>
       </div>
@@ -181,7 +207,7 @@ export default function ContentManager() {
                 <div className="flex justify-between items-start">
                   <div>
                     <CardTitle className="line-clamp-1">{content.title}</CardTitle>
-                    <p className="text-xs text-muted-foreground mt-1 uppercase">{content.section}</p>
+                    <p className="text-xs text-muted-foreground mt-1 uppercase">{content.section === "custom" && content.sectionLabel ? content.sectionLabel : content.section}</p>
                   </div>
                   <div className={`px-2 py-1 text-xs rounded-full ${content.published ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>
                     {content.published ? 'Published' : 'Draft'}
@@ -190,6 +216,13 @@ export default function ContentManager() {
               </CardHeader>
               <CardContent className="flex-1">
                 <p className="text-sm text-muted-foreground line-clamp-4 whitespace-pre-line">{content.body}</p>
+              {content.tags?.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {content.tags.map((tag: string) => (
+                    <span key={tag} className="rounded-full border border-border bg-secondary/60 px-2.5 py-0.5 text-xs font-medium">{tag}</span>
+                  ))}
+                </div>
+              )}
               </CardContent>
               <CardFooter className="flex justify-end gap-2 border-t border-border/50 pt-4">
                 <Button variant="outline" size="sm" onClick={() => { setFormFromContent(content); setIsEditOpen(true); }}>
@@ -209,7 +242,7 @@ export default function ContentManager() {
           <DialogHeader>
             <DialogTitle>Edit Content Block</DialogTitle>
           </DialogHeader>
-          <ContentForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} published={published} setPublished={setPublished} />
+          <ContentForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} sectionLabel={sectionLabel} setSectionLabel={setSectionLabel} tags={tags} setTags={setTags} published={published} setPublished={setPublished} />
         </DialogContent>
       </Dialog>
     </div>

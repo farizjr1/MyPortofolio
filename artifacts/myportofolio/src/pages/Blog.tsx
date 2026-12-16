@@ -25,7 +25,7 @@ function BlogCard({ post }: { post: ContentItem }) {
       className="group flex h-full flex-col rounded-xl border border-border/40 bg-card/30 backdrop-blur-sm p-5 transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-xl hover:shadow-black/30"
     >
       <div className="mb-3 flex items-center gap-2">
-        <Badge variant="secondary" className="capitalize">{post.section}</Badge>
+        <Badge variant="secondary" className="capitalize">{post.section === "custom" && post.sectionLabel ? post.sectionLabel : post.section}</Badge>
         {post.createdAt && (
           <span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
             <Calendar className="h-3 w-3" /> {formatDate(post.createdAt)}
@@ -38,6 +38,13 @@ function BlogCard({ post }: { post: ContentItem }) {
       <p className="flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-3">
         {excerpt(post.body)}
       </p>
+      {post.tags && post.tags.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {post.tags.map((tag) => (
+            <span key={tag} className="rounded-full border border-border/60 bg-secondary/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{tag}</span>
+          ))}
+        </div>
+      )}
       <span className="mt-4 flex items-center gap-1 text-xs font-medium text-primary">
         Baca selengkapnya <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
       </span>

@@ -13,6 +13,8 @@ export interface ContentItem {
   title: string;
   body: string;
   section: ContentItemSection;
+  sectionLabel?: string;
+  tags?: string[];
   published: boolean;
   order?: number;
   metadata?: ContentItemMetadata;

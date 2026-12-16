@@ -30,6 +30,7 @@ interface ICvExperience {
   endDate?: string;
   isCurrent: boolean;
   bullets: string[];
+  technologies?: string[];
 }
 
 interface ICvSkillGroup {

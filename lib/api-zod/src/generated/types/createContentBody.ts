@@ -12,6 +12,8 @@ export interface CreateContentBody {
   title: string;
   body: string;
   section: CreateContentBodySection;
+  sectionLabel?: string;
+  tags?: string[];
   published?: boolean;
   order?: number;
   metadata?: CreateContentBodyMetadata;

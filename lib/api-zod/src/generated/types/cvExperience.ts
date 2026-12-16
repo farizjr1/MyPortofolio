@@ -14,4 +14,5 @@ export interface CvExperience {
   endDate?: string;
   isCurrent: boolean;
   bullets: string[];
+  technologies?: string[];
 }

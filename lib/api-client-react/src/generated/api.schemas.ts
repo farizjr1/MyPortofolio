@@ -196,6 +196,8 @@ export interface ContentItem {
   title: string;
   body: string;
   section: ContentItemSection;
+  sectionLabel?: string;
+  tags?: string[];
   published: boolean;
   order?: number;
   metadata?: ContentItemMetadata;
@@ -221,6 +223,8 @@ export interface CreateContentBody {
   title: string;
   body: string;
   section: CreateContentBodySection;
+  sectionLabel?: string;
+  tags?: string[];
   published?: boolean;
   order?: number;
   metadata?: CreateContentBodyMetadata;
@@ -256,6 +260,7 @@ export interface CvExperience {
   endDate?: string;
   isCurrent: boolean;
   bullets: string[];
+  technologies?: string[];
 }
 
 export interface CvSkillGroup {
