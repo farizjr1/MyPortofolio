@@ -13,6 +13,43 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { FileText, Plus, Pencil, Trash2, LayoutTemplate } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+function ContentForm({ onSubmit, isPending, buttonText, title, setTitle, body, setBody, section, setSection, published, setPublished }: any) {
+  return (
+  <form onSubmit={onSubmit} className="space-y-4">
+    <div className="space-y-2">
+      <Label>Title</Label>
+      <Input required value={title} onChange={e => setTitle(e.target.value)} />
+    </div>
+    <div className="space-y-2">
+      <Label>Section</Label>
+      <Select value={section} onValueChange={(val: any) => setSection(val)}>
+        <SelectTrigger>
+          <SelectValue placeholder="Select section" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="home">Home</SelectItem>
+          <SelectItem value="about">About</SelectItem>
+          <SelectItem value="contact">Contact</SelectItem>
+          <SelectItem value="services">Services</SelectItem>
+          <SelectItem value="testimonials">Testimonials</SelectItem>
+          <SelectItem value="custom">Custom</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+    <div className="space-y-2">
+      <Label>Body</Label>
+      <Textarea required className="min-h-[200px]" value={body} onChange={e => setBody(e.target.value)} />
+    </div>
+    <div className="flex items-center space-x-2 pt-2">
+      <Switch id="published" checked={published} onCheckedChange={setPublished} />
+      <Label htmlFor="published">Published</Label>
+    </div>
+    <Button type="submit" className="w-full mt-4" disabled={isPending}>{buttonText}</Button>
+  </form>
+
+  );
+}
+
 export default function ContentManager() {
   const { data: contents, isLoading } = useListContent();
   const queryClient = useQueryClient();
@@ -105,40 +142,6 @@ export default function ContentManager() {
     }
   };
 
-  const ContentForm = ({ onSubmit, isPending, buttonText }: any) => (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label>Title</Label>
-        <Input required value={title} onChange={e => setTitle(e.target.value)} />
-      </div>
-      <div className="space-y-2">
-        <Label>Section</Label>
-        <Select value={section} onValueChange={(val: any) => setSection(val)}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select section" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="home">Home</SelectItem>
-            <SelectItem value="about">About</SelectItem>
-            <SelectItem value="contact">Contact</SelectItem>
-            <SelectItem value="services">Services</SelectItem>
-            <SelectItem value="testimonials">Testimonials</SelectItem>
-            <SelectItem value="custom">Custom</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-      <div className="space-y-2">
-        <Label>Body</Label>
-        <Textarea required className="min-h-[200px]" value={body} onChange={e => setBody(e.target.value)} />
-      </div>
-      <div className="flex items-center space-x-2 pt-2">
-        <Switch id="published" checked={published} onCheckedChange={setPublished} />
-        <Label htmlFor="published">Published</Label>
-      </div>
-      <Button type="submit" className="w-full mt-4" disabled={isPending}>{buttonText}</Button>
-    </form>
-  );
-
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -154,7 +157,7 @@ export default function ContentManager() {
             <DialogHeader>
               <DialogTitle>Add New Content Block</DialogTitle>
             </DialogHeader>
-            <ContentForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Content" />
+            <ContentForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Content" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} published={published} setPublished={setPublished} />
           </DialogContent>
         </Dialog>
       </div>
@@ -206,7 +209,7 @@ export default function ContentManager() {
           <DialogHeader>
             <DialogTitle>Edit Content Block</DialogTitle>
           </DialogHeader>
-          <ContentForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" />
+          <ContentForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" title={title} setTitle={setTitle} body={body} setBody={setBody} section={section} setSection={setSection} published={published} setPublished={setPublished} />
         </DialogContent>
       </Dialog>
     </div>

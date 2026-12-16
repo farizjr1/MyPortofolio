@@ -12,6 +12,51 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Briefcase, Plus, Pencil, Trash2, Folder, ExternalLink, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+function ProjectForm({ onSubmit, isPending, buttonText, title, setTitle, description, setDescription, category, setCategory, technologies, setTechnologies, imageUrl, setImageUrl, demoUrl, setDemoUrl, githubUrl, setGithubUrl, featured, setFeatured }: any) {
+  return (
+  <form onSubmit={onSubmit} className="space-y-4">
+    <div className="space-y-2">
+      <Label>Title</Label>
+      <Input required value={title} onChange={e => setTitle(e.target.value)} />
+    </div>
+    <div className="space-y-2">
+      <Label>Description</Label>
+      <Textarea required value={description} onChange={e => setDescription(e.target.value)} />
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="space-y-2">
+        <Label>Category</Label>
+        <Input required value={category} onChange={e => setCategory(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <Label>Technologies (comma separated)</Label>
+        <Input required value={technologies} onChange={e => setTechnologies(e.target.value)} />
+      </div>
+    </div>
+    <div className="space-y-2">
+      <Label>Image URL</Label>
+      <Input value={imageUrl} onChange={e => setImageUrl(e.target.value)} />
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="space-y-2">
+        <Label>Demo URL</Label>
+        <Input value={demoUrl} onChange={e => setDemoUrl(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <Label>GitHub URL</Label>
+        <Input value={githubUrl} onChange={e => setGithubUrl(e.target.value)} />
+      </div>
+    </div>
+    <div className="flex items-center space-x-2">
+      <Switch id="featured" checked={featured} onCheckedChange={setFeatured} />
+      <Label htmlFor="featured">Featured Project</Label>
+    </div>
+    <Button type="submit" className="w-full" disabled={isPending}>{buttonText}</Button>
+  </form>
+
+  );
+}
+
 export default function PortfolioList() {
   const { data: projects, isLoading } = useListPortfolio();
   const queryClient = useQueryClient();
@@ -124,48 +169,6 @@ export default function PortfolioList() {
     }
   };
 
-  const ProjectForm = ({ onSubmit, isPending, buttonText }: any) => (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label>Title</Label>
-        <Input required value={title} onChange={e => setTitle(e.target.value)} />
-      </div>
-      <div className="space-y-2">
-        <Label>Description</Label>
-        <Textarea required value={description} onChange={e => setDescription(e.target.value)} />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label>Category</Label>
-          <Input required value={category} onChange={e => setCategory(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label>Technologies (comma separated)</Label>
-          <Input required value={technologies} onChange={e => setTechnologies(e.target.value)} />
-        </div>
-      </div>
-      <div className="space-y-2">
-        <Label>Image URL</Label>
-        <Input value={imageUrl} onChange={e => setImageUrl(e.target.value)} />
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label>Demo URL</Label>
-          <Input value={demoUrl} onChange={e => setDemoUrl(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label>GitHub URL</Label>
-          <Input value={githubUrl} onChange={e => setGithubUrl(e.target.value)} />
-        </div>
-      </div>
-      <div className="flex items-center space-x-2">
-        <Switch id="featured" checked={featured} onCheckedChange={setFeatured} />
-        <Label htmlFor="featured">Featured Project</Label>
-      </div>
-      <Button type="submit" className="w-full" disabled={isPending}>{buttonText}</Button>
-    </form>
-  );
-
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -181,7 +184,7 @@ export default function PortfolioList() {
             <DialogHeader>
               <DialogTitle>Add New Project</DialogTitle>
             </DialogHeader>
-            <ProjectForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Project" />
+            <ProjectForm onSubmit={handleCreate} isPending={createMutation.isPending} buttonText="Create Project" title={title} setTitle={setTitle} description={description} setDescription={setDescription} category={category} setCategory={setCategory} technologies={technologies} setTechnologies={setTechnologies} imageUrl={imageUrl} setImageUrl={setImageUrl} demoUrl={demoUrl} setDemoUrl={setDemoUrl} githubUrl={githubUrl} setGithubUrl={setGithubUrl} featured={featured} setFeatured={setFeatured} />
           </DialogContent>
         </Dialog>
       </div>
@@ -237,7 +240,7 @@ export default function PortfolioList() {
           <DialogHeader>
             <DialogTitle>Edit Project</DialogTitle>
           </DialogHeader>
-          <ProjectForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" />
+          <ProjectForm onSubmit={handleUpdate} isPending={updateMutation.isPending} buttonText="Save Changes" title={title} setTitle={setTitle} description={description} setDescription={setDescription} category={category} setCategory={setCategory} technologies={technologies} setTechnologies={setTechnologies} imageUrl={imageUrl} setImageUrl={setImageUrl} demoUrl={demoUrl} setDemoUrl={setDemoUrl} githubUrl={githubUrl} setGithubUrl={setGithubUrl} featured={featured} setFeatured={setFeatured} />
         </DialogContent>
       </Dialog>
     </div>

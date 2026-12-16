@@ -19,6 +19,8 @@ const About = lazy(() => import("@/pages/About"));
 const Portfolio = lazy(() => import("@/pages/Portfolio"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const CvPage = lazy(() => import("@/pages/Cv"));
+const Blog = lazy(() => import("@/pages/Blog"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
 
 // Auth Pages
 const Login = lazy(() => import("@/pages/auth/Login"));
@@ -69,6 +71,8 @@ function PublicRoutes() {
           <Route path="/portfolio" component={Portfolio} />
           <Route path="/contact" component={Contact} />
           <Route path="/cv" component={CvPage} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:id" component={BlogPost} />
           <Route component={NotFound} />
         </Switch>
       </Suspense>
