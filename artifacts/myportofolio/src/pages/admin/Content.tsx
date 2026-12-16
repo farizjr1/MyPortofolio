@@ -141,7 +141,7 @@ export default function ContentManager() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Content CMS</h1>
           <p className="text-muted-foreground mt-2">Manage text blocks for your website.</p>

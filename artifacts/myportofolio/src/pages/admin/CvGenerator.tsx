@@ -202,11 +202,11 @@ export default function CvGenerator() {
     <div className="flex flex-col lg:flex-row gap-8 h-[calc(100vh-120px)]">
       {/* Editor Panel */}
       <div className="w-full lg:w-1/2 flex flex-col h-full bg-card rounded-xl border border-border overflow-hidden">
-        <div className="p-4 border-b border-border flex items-center justify-between bg-muted/30">
+        <div className="p-4 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/30">
           <Input 
             value={formData.label} 
             onChange={(e) => setFormData({...formData, label: e.target.value})} 
-            className="w-64 font-bold bg-transparent border-none px-0 focus-visible:ring-0" 
+            className="w-full sm:w-64 min-w-0 font-bold bg-transparent border-none px-0 focus-visible:ring-0" 
           />
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={handleSave} disabled={createMutation.isPending}>
@@ -219,7 +219,7 @@ export default function CvGenerator() {
         </div>
 
         <Tabs defaultValue="personal" className="flex-1 flex flex-col">
-          <TabsList className="w-full justify-start rounded-none border-b border-border bg-transparent h-auto p-0">
+          <TabsList className="w-full justify-start rounded-none border-b border-border bg-transparent h-auto p-0 overflow-x-auto">
             <TabsTrigger value="personal" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Personal</TabsTrigger>
             <TabsTrigger value="experience" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Experience</TabsTrigger>
             <TabsTrigger value="education" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Education</TabsTrigger>
@@ -228,7 +228,7 @@ export default function CvGenerator() {
           
           <div className="flex-1 overflow-y-auto p-4">
             <TabsContent value="personal" className="space-y-4 m-0">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2"><Label>Full Name</Label><Input value={formData.personal.fullName} onChange={e => updatePersonal("fullName", e.target.value)} /></div>
                 <div className="space-y-2"><Label>Email</Label><Input value={formData.personal.email} onChange={e => updatePersonal("email", e.target.value)} /></div>
                 <div className="space-y-2"><Label>Phone</Label><Input value={formData.personal.phone} onChange={e => updatePersonal("phone", e.target.value)} /></div>
@@ -248,7 +248,7 @@ export default function CvGenerator() {
                   <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, experience: formData.experience.filter((_: any, idx: number) => idx !== i) })}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
-                  <div className="grid grid-cols-2 gap-4 mb-4 pr-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 pr-8">
                     <div className="space-y-2"><Label>Company</Label><Input value={exp.company} onChange={e => handleArrayChange("experience", i, "company", e.target.value)} /></div>
                     <div className="space-y-2"><Label>Position</Label><Input value={exp.position} onChange={e => handleArrayChange("experience", i, "position", e.target.value)} /></div>
                     <div className="space-y-2"><Label>Start Date</Label><Input value={exp.startDate} onChange={e => handleArrayChange("experience", i, "startDate", e.target.value)} /></div>
@@ -275,7 +275,7 @@ export default function CvGenerator() {
                   <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-destructive" onClick={() => setFormData({ ...formData, education: formData.education.filter((_: any, idx: number) => idx !== i) })}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
-                  <div className="grid grid-cols-2 gap-4 pr-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pr-8">
                     <div className="space-y-2"><Label>Institution</Label><Input value={edu.institution} onChange={e => handleArrayChange("education", i, "institution", e.target.value)} /></div>
                     <div className="space-y-2"><Label>Degree</Label><Input value={edu.degree} onChange={e => handleArrayChange("education", i, "degree", e.target.value)} /></div>
                     <div className="space-y-2"><Label>Field</Label><Input value={edu.field} onChange={e => handleArrayChange("education", i, "field", e.target.value)} /></div>

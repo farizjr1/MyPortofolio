@@ -29,7 +29,7 @@ export default function CvManager() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">CV Manager</h1>
           <p className="text-muted-foreground mt-2">Manage and generate ATS-friendly resumes.</p>

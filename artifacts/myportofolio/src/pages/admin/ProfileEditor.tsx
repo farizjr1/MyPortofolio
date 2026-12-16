@@ -93,7 +93,7 @@ export default function ProfileEditor() {
 
   return (
     <div className="space-y-8 pb-20">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Profile Editor</h1>
           <p className="text-muted-foreground mt-2">Manage your personal information and portfolio details.</p>
@@ -105,7 +105,7 @@ export default function ProfileEditor() {
       </div>
 
       <Tabs defaultValue="general" className="w-full">
-        <TabsList className="grid grid-cols-4 mb-8">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 h-auto mb-8">
           <TabsTrigger value="general">General Info</TabsTrigger>
           <TabsTrigger value="experience">Experience</TabsTrigger>
           <TabsTrigger value="education">Education</TabsTrigger>
@@ -116,7 +116,7 @@ export default function ProfileEditor() {
           <Card>
             <CardHeader><CardTitle>Basic Information</CardTitle></CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Name</Label>
                   <Input value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
@@ -149,7 +149,7 @@ export default function ProfileEditor() {
           <Card>
             <CardHeader><CardTitle>Contact & Social Links</CardTitle></CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Email</Label>
                   <Input type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} />
@@ -196,7 +196,7 @@ export default function ProfileEditor() {
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Company</Label>
                       <Input value={exp.company} onChange={e => handleArrayChange("experience", index, "company", e.target.value)} />
@@ -251,7 +251,7 @@ export default function ProfileEditor() {
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Institution</Label>
                       <Input value={edu.institution} onChange={e => handleArrayChange("education", index, "institution", e.target.value)} />
@@ -265,7 +265,7 @@ export default function ProfileEditor() {
                       <Input value={edu.field} onChange={e => handleArrayChange("education", index, "field", e.target.value)} />
                     </div>
                     <div className="space-y-2">
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                           <Label>Start Year</Label>
                           <Input value={edu.startYear} onChange={e => handleArrayChange("education", index, "startYear", e.target.value)} />
