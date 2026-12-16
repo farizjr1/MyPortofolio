@@ -68,7 +68,7 @@ export default function VerifyEmail() {
           </CardContent>
           <CardFooter className="flex justify-center border-t border-border/50 p-6">
             <Button asChild className="w-full">
-              <Link href="/login">Go to Login</Link>
+              <Link href="/flutceadmin">Go to Login</Link>
             </Button>
           </CardFooter>
         </Card>
