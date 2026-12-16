@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Briefcase, Plus, Pencil, Trash2, Folder, ExternalLink, Star } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import ChipsInput from "@/components/admin/ChipsInput";
 
 function ProjectForm({ onSubmit, isPending, buttonText, title, setTitle, description, setDescription, category, setCategory, technologies, setTechnologies, imageUrl, setImageUrl, demoUrl, setDemoUrl, githubUrl, setGithubUrl, featured, setFeatured }: any) {
   return (
@@ -29,8 +30,8 @@ function ProjectForm({ onSubmit, isPending, buttonText, title, setTitle, descrip
         <Input required value={category} onChange={e => setCategory(e.target.value)} />
       </div>
       <div className="space-y-2">
-        <Label>Technologies (comma separated)</Label>
-        <Input required value={technologies} onChange={e => setTechnologies(e.target.value)} />
+        <Label>Technologies</Label>
+        <ChipsInput value={technologies} onChange={setTechnologies} placeholder="Ketik teknologi lalu Enter, mis. React" />
       </div>
     </div>
     <div className="space-y-2">
@@ -70,7 +71,7 @@ export default function PortfolioList() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
-  const [technologies, setTechnologies] = useState("");
+  const [technologies, setTechnologies] = useState<string[]>([]);
   const [imageUrl, setImageUrl] = useState("");
   const [demoUrl, setDemoUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
@@ -80,7 +81,7 @@ export default function PortfolioList() {
     setTitle("");
     setDescription("");
     setCategory("");
-    setTechnologies("");
+    setTechnologies([]);
     setImageUrl("");
     setDemoUrl("");
     setGithubUrl("");
@@ -92,7 +93,7 @@ export default function PortfolioList() {
     setTitle(project.title);
     setDescription(project.description);
     setCategory(project.category);
-    setTechnologies(project.technologies.join(", "));
+    setTechnologies(project.technologies || []);
     setImageUrl(project.imageUrl || "");
     setDemoUrl(project.demoUrl || "");
     setGithubUrl(project.githubUrl || "");
@@ -136,7 +137,7 @@ export default function PortfolioList() {
         title,
         description,
         category,
-        technologies: technologies.split(",").map(t => t.trim()).filter(Boolean),
+        technologies,
         imageUrl: imageUrl || undefined,
         demoUrl: demoUrl || undefined,
         githubUrl: githubUrl || undefined,
@@ -154,7 +155,7 @@ export default function PortfolioList() {
         title,
         description,
         category,
-        technologies: technologies.split(",").map(t => t.trim()).filter(Boolean),
+        technologies,
         imageUrl: imageUrl || undefined,
         demoUrl: demoUrl || undefined,
         githubUrl: githubUrl || undefined,

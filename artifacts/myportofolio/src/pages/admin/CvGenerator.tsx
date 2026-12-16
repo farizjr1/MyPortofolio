@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, Plus, Trash2, Download, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import ChipsInput from "@/components/admin/ChipsInput";
 import { v4 as uuidv4 } from "uuid";
 import { pdf, Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
 
@@ -66,6 +67,9 @@ const ATSDocument = ({ data }: { data: any }) => (
                 <Text style={styles.expDate}>{exp.startDate} - {exp.isCurrent ? 'Present' : exp.endDate}</Text>
               </View>
               <Text style={styles.expPosition}>{exp.position}</Text>
+              {exp.technologies && exp.technologies.length > 0 && (
+                <Text style={styles.bullet}>Technologies: {exp.technologies.join(', ')}</Text>
+              )}
               {exp.bullets && exp.bullets.length > 0 && (
                 <View style={styles.bulletList}>
                   {exp.bullets.map((bullet: string, j: number) => (
@@ -148,7 +152,8 @@ export default function CvGenerator() {
         experience: profile.experience?.map((e: any) => ({
           id: uuidv4(), company: e.company, position: e.position, 
           startDate: e.startDate, endDate: e.endDate, isCurrent: e.isCurrent,
-          bullets: e.description ? e.description.split('\n').filter(Boolean) : []
+          bullets: e.description ? e.description.split('\n').filter(Boolean) : [],
+          technologies: e.technologies || []
         })) || [],
         skillGroups: profile.tools?.length ? [{ id: uuidv4(), category: "Technologies", skills: profile.tools }] : []
       });
@@ -254,6 +259,14 @@ export default function CvGenerator() {
                     <div className="space-y-2"><Label>Start Date</Label><Input value={exp.startDate} onChange={e => handleArrayChange("experience", i, "startDate", e.target.value)} /></div>
                     <div className="space-y-2"><Label>End Date</Label><Input value={exp.endDate} onChange={e => handleArrayChange("experience", i, "endDate", e.target.value)} /></div>
                   </div>
+                  <div className="space-y-2 mb-4">
+                    <Label>Technologies / Tools</Label>
+                    <ChipsInput
+                      value={exp.technologies || []}
+                      onChange={v => handleArrayChange("experience", i, "technologies", v)}
+                      placeholder="Ketik teknologi lalu Enter, mis. Tailwind, React, TypeScript"
+                    />
+                  </div>
                   <div className="space-y-2">
                     <Label>Bullets (one per line)</Label>
                     <Textarea 
@@ -264,7 +277,7 @@ export default function CvGenerator() {
                   </div>
                 </Card>
               ))}
-              <Button onClick={() => setFormData({...formData, experience: [...formData.experience, { id: uuidv4(), company: "", position: "", startDate: "", endDate: "", isCurrent: false, bullets: [] }]})}>
+              <Button onClick={() => setFormData({...formData, experience: [...formData.experience, { id: uuidv4(), company: "", position: "", startDate: "", endDate: "", isCurrent: false, bullets: [], technologies: [] }]})}>
                 <Plus className="h-4 w-4 mr-2" /> Add Experience
               </Button>
             </TabsContent>
@@ -298,8 +311,8 @@ export default function CvGenerator() {
                   <div className="space-y-4 pr-8">
                     <div className="space-y-2"><Label>Category (e.g. Languages, Frameworks)</Label><Input value={group.category} onChange={e => handleArrayChange("skillGroups", i, "category", e.target.value)} /></div>
                     <div className="space-y-2">
-                      <Label>Skills (comma separated)</Label>
-                      <Input value={group.skills.join(", ")} onChange={e => handleArrayChange("skillGroups", i, "skills", e.target.value.split(",").map((s:string) => s.trim()).filter(Boolean))} />
+                      <Label>Skills / Tools</Label>
+                      <ChipsInput value={group.skills || []} onChange={v => handleArrayChange("skillGroups", i, "skills", v)} placeholder="Ketik skill lalu Enter, mis. TypeScript" />
                     </div>
                   </div>
                 </Card>
@@ -342,6 +355,9 @@ export default function CvGenerator() {
                       <span className="text-sm font-normal">{exp.startDate} - {exp.isCurrent ? 'Present' : exp.endDate}</span>
                     </div>
                     <div className="italic text-sm mb-1">{exp.position}</div>
+                    {exp.technologies?.length > 0 && (
+                      <div className="text-sm mb-1"><span className="font-bold">Technologies:</span> {exp.technologies.join(', ')}</div>
+                    )}
                     <ul className="list-disc pl-5 text-sm space-y-1">
                       {exp.bullets.map((b: string, j: number) => (
                         <li key={j}>{b}</li>

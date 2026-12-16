@@ -8,7 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import ChipsInput from "@/components/admin/ChipsInput";
 import { useToast } from "@/hooks/use-toast";
 import { v4 as uuidv4 } from "uuid";
 
@@ -21,7 +22,7 @@ export default function ProfileEditor() {
     name: "", title: "", bio: "", email: "", phone: "", location: "",
     avatarUrl: "", githubUrl: "", linkedinUrl: "", websiteUrl: "",
     education: [], experience: [], skills: [], tools: [], expertiseAreas: [],
-    typewriterTitles: ""
+    typewriterTitles: []
   });
 
   useEffect(() => {
@@ -40,9 +41,9 @@ export default function ProfileEditor() {
         education: profile.education || [],
         experience: profile.experience || [],
         skills: profile.skills || [],
-        tools: profile.tools?.join(", ") || "",
-        expertiseAreas: profile.expertiseAreas?.join(", ") || "",
-        typewriterTitles: (profile as any).typewriterTitles?.join(", ") || ""
+        tools: profile.tools || [],
+        expertiseAreas: profile.expertiseAreas || [],
+        typewriterTitles: (profile as any).typewriterTitles || []
       });
     }
   }, [profile]);
@@ -59,9 +60,7 @@ export default function ProfileEditor() {
   const handleSave = () => {
     const payload = {
       ...formData,
-      tools: typeof formData.tools === "string" ? formData.tools.split(",").map((t: string) => t.trim()).filter(Boolean) : formData.tools,
-      expertiseAreas: typeof formData.expertiseAreas === "string" ? formData.expertiseAreas.split(",").map((t: string) => t.trim()).filter(Boolean) : formData.expertiseAreas,
-      typewriterTitles: typeof formData.typewriterTitles === "string" ? formData.typewriterTitles.split(",").map((t: string) => t.trim()).filter(Boolean) : formData.typewriterTitles,
+      experience: formData.experience.map((exp: any) => ({ ...exp, technologies: exp.technologies || [] })),
     };
     updateMutation.mutate({ data: payload });
   };
@@ -135,11 +134,11 @@ export default function ProfileEditor() {
                 <Input value={formData.avatarUrl} onChange={e => setFormData({ ...formData, avatarUrl: e.target.value })} placeholder="https://..." />
               </div>
               <div className="space-y-2">
-                <Label>Typewriter Titles <span className="text-muted-foreground font-normal text-xs">(pisahkan dengan koma)</span></Label>
-                <Input
+                <Label>Typewriter Titles</Label>
+                <ChipsInput
                   value={formData.typewriterTitles}
-                  onChange={e => setFormData({ ...formData, typewriterTitles: e.target.value })}
-                  placeholder="Accountant, Tech Enthusiast, Finance Enthusiast"
+                  onChange={v => setFormData({ ...formData, typewriterTitles: v })}
+                  placeholder="Ketik judul lalu Enter, mis. Accountant"
                 />
                 <p className="text-xs text-muted-foreground">Teks yang berputar di halaman Home. Contoh: Accountant, Tech Enthusiast, Finance Enthusiast</p>
               </div>
@@ -183,7 +182,7 @@ export default function ProfileEditor() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Work Experience</CardTitle>
-              <Button size="sm" onClick={() => addArrayItem("experience", { company: "", position: "", startDate: "", isCurrent: false, description: "" })}>
+              <Button size="sm" onClick={() => addArrayItem("experience", { company: "", position: "", startDate: "", isCurrent: false, description: "", technologies: [] })}>
                 <Plus className="mr-2 h-4 w-4" /> Add Experience
               </Button>
             </CardHeader>
@@ -226,6 +225,15 @@ export default function ProfileEditor() {
                   <div className="space-y-2">
                     <Label>Description</Label>
                     <Textarea value={exp.description || ""} onChange={e => handleArrayChange("experience", index, "description", e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Technologies / Tools</Label>
+                    <ChipsInput
+                      value={exp.technologies || []}
+                      onChange={v => handleArrayChange("experience", index, "technologies", v)}
+                      placeholder="Ketik teknologi lalu Enter, mis. Tailwind, React, TypeScript"
+                    />
+                    <p className="text-xs text-muted-foreground">Tampil sebagai kotak kecil (chip) di bawah experience pada halaman About dan CV. Bebas diisi apa saja.</p>
                   </div>
                 </div>
               ))}
@@ -302,6 +310,12 @@ export default function ProfileEditor() {
                   <Input placeholder="Skill Name" className="flex-1" value={skill.name} onChange={e => handleArrayChange("skills", index, "name", e.target.value)} />
                   <Input placeholder="Category" className="flex-1" value={skill.category} onChange={e => handleArrayChange("skills", index, "category", e.target.value)} />
                   <Input type="number" placeholder="Level (1-100)" className="w-24" value={skill.level} onChange={e => handleArrayChange("skills", index, "level", parseInt(e.target.value) || 0)} />
+                  <Button variant="ghost" size="icon" className="shrink-0" disabled={index === 0} aria-label="Geser skill ke atas" onClick={() => { const a=[...formData.skills]; [a[index-1],a[index]]=[a[index],a[index-1]]; setFormData({ ...formData, skills: a }); }}>
+                    <ArrowUp className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="shrink-0" disabled={index === formData.skills.length - 1} aria-label="Geser skill ke bawah" onClick={() => { const a=[...formData.skills]; [a[index+1],a[index]]=[a[index],a[index+1]]; setFormData({ ...formData, skills: a }); }}>
+                    <ArrowDown className="h-4 w-4" />
+                  </Button>
                   <Button variant="ghost" size="icon" className="text-destructive shrink-0" onClick={() => removeArrayItem("skills", index)}>
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -314,12 +328,12 @@ export default function ProfileEditor() {
             <CardHeader><CardTitle>Tools & Expertise</CardTitle></CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label>Tools (comma separated)</Label>
-                <Textarea placeholder="React, Node.js, MongoDB..." value={formData.tools} onChange={e => setFormData({ ...formData, tools: e.target.value })} />
+                <Label>Tools / Technologies</Label>
+                <ChipsInput value={formData.tools} onChange={v => setFormData({ ...formData, tools: v })} placeholder="Ketik tool lalu Enter, mis. React" />
               </div>
               <div className="space-y-2">
-                <Label>Expertise Areas (comma separated)</Label>
-                <Textarea placeholder="Frontend Development, Backend Architecture..." value={formData.expertiseAreas} onChange={e => setFormData({ ...formData, expertiseAreas: e.target.value })} />
+                <Label>Expertise Areas</Label>
+                <ChipsInput value={formData.expertiseAreas} onChange={v => setFormData({ ...formData, expertiseAreas: v })} placeholder="Ketik bidang lalu Enter, mis. Frontend Development" />
               </div>
             </CardContent>
           </Card>
