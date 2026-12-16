@@ -199,9 +199,9 @@ export default function CvGenerator() {
   if (loadingCv) return <div>Loading...</div>;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8 h-[calc(100vh-120px)]">
+    <div className="flex flex-col lg:flex-row gap-8 lg:h-[calc(100vh-120px)]">
       {/* Editor Panel */}
-      <div className="w-full lg:w-1/2 flex flex-col h-full bg-card rounded-xl border border-border overflow-hidden">
+      <div className="w-full lg:w-1/2 flex flex-col lg:h-full bg-card rounded-xl border border-border overflow-hidden">
         <div className="p-4 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-muted/30">
           <Input 
             value={formData.label} 
@@ -218,7 +218,7 @@ export default function CvGenerator() {
           </div>
         </div>
 
-        <Tabs defaultValue="personal" className="flex-1 flex flex-col">
+        <Tabs defaultValue="personal" className="flex flex-col lg:flex-1 lg:min-h-0">
           <TabsList className="w-full justify-start rounded-none border-b border-border bg-transparent h-auto p-0 overflow-x-auto">
             <TabsTrigger value="personal" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Personal</TabsTrigger>
             <TabsTrigger value="experience" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Experience</TabsTrigger>
@@ -226,7 +226,7 @@ export default function CvGenerator() {
             <TabsTrigger value="skills" className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary py-3">Skills</TabsTrigger>
           </TabsList>
           
-          <div className="flex-1 overflow-y-auto p-4">
+          <div className="p-4 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
             <TabsContent value="personal" className="space-y-4 m-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2"><Label>Full Name</Label><Input value={formData.personal.fullName} onChange={e => updatePersonal("fullName", e.target.value)} /></div>
