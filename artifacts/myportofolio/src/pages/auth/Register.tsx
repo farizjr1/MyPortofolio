@@ -23,7 +23,7 @@ export default function Register() {
           title: "Registration successful!",
           description: "Please log in with your new credentials."
         });
-        setLocation("/login");
+        setLocation("/flutceadmin");
       },
       onError: (error) => {
         toast({ 
@@ -123,7 +123,7 @@ export default function Register() {
           <CardFooter className="flex flex-col border-t border-border/50 p-6">
             <div className="text-sm text-center text-muted-foreground">
               Already have an account?{" "}
-              <Link href="/login" className="text-primary hover:underline font-medium">
+              <Link href="/flutceadmin" className="text-primary hover:underline font-medium">
                 Log in
               </Link>
             </div>

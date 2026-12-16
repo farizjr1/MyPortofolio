@@ -22,7 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     mutation: {
       onSuccess: () => {
         clearToken();
-        setLocation("/login");
+        setLocation("/flutceadmin");
         toast({ title: "Logged out successfully" });
       }
     }
@@ -30,7 +30,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (!isLoading && (isError || !user)) {
-      setLocation("/login");
+      setLocation("/flutceadmin");
     }
   }, [user, isLoading, isError, setLocation]);
 
